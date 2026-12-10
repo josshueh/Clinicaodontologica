@@ -1,0 +1,9 @@
+{
+  "name": "odontocloud-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MVP web de gestión odontológica con Supabase",
+  "scripts": {
+    "serve": "python -m http.server 5500"
+  }
+}

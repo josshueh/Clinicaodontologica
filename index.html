@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5fb">
+  <meta name="description" content="OdontoCloud: gestión odontológica de pacientes, historias clínicas, odontogramas y recetas.">
+  <title>OdontoCloud — Gestión odontológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-brand">
+      <div class="brand-lockup"><span class="brand-mark">✚</span><span>Odonto<span>Cloud</span></span></div>
+      <div class="auth-copy">
+        <span class="eyebrow">GESTIÓN ODONTOLÓGICA</span>
+        <h1>Tu clínica,<br><em>en orden.</em></h1>
+        <p>Pacientes, historias clínicas, odontogramas y recetas en un solo espacio de trabajo.</p>
+        <div class="trust-points">
+          <div><span class="trust-icon">✓</span> Acceso por usuario</div>
+          <div><span class="trust-icon">✓</span> Información separada por clínica</div>
+          <div><span class="trust-icon">✓</span> Documentos listos para imprimir</div>
+        </div>
+      </div>
+      <div class="auth-footnote">Plataforma de apoyo administrativo para profesionales odontológicos.</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-panel-inner">
+        <div class="mobile-brand brand-lockup"><span class="brand-mark">✚</span><span>Odonto<span>Cloud</span></span></div>
+        <span class="eyebrow" id="auth-eyebrow">BIENVENIDO</span>
+        <h2 id="auth-title">Inicia sesión</h2>
+        <p class="muted" id="auth-subtitle">Accede a tu espacio de trabajo.</p>
+        <form id="auth-form" class="form-stack">
+          <div id="auth-name-wrap" class="field hidden">
+            <label for="auth-name">Nombre completo</label>
+            <input id="auth-name" type="text" autocomplete="name" placeholder="Dra. / Dr. Nombre Apellido">
+          </div>
+          <div class="field">
+            <label for="auth-email">Correo electrónico</label>
+            <input id="auth-email" type="email" autocomplete="email" required placeholder="nombre@clinica.com">
+          </div>
+          <div class="field">
+            <label for="auth-password">Contraseña</label>
+            <input id="auth-password" type="password" autocomplete="current-password" required minlength="8" placeholder="Mínimo 8 caracteres">
+          </div>
+          <button class="btn btn-primary btn-full" id="auth-submit" type="submit">Iniciar sesión <span>→</span></button>
+        </form>
+        <div class="auth-switch"><span id="auth-switch-copy">¿Aún no tienes cuenta?</span> <button id="auth-switch" class="text-button" type="button">Crear cuenta</button></div>
+        <div class="auth-divider"><span>o</span></div>
+        <button id="demo-button" type="button" class="btn btn-quiet btn-full">Explorar demostración</button>
+        <p class="security-note"><span>🔒</span> La demostración usa datos ficticios y no guarda información.</p>
+        <p class="config-warning" id="config-warning"></p>
+      </div>
+    </section>
+  </main>
+
+  <section id="workspace-gate" class="gate-screen hidden">
+    <div class="gate-card">
+      <div class="brand-lockup"><span class="brand-mark">✚</span><span>Odonto<span>Cloud</span></span></div>
+      <span class="eyebrow">CONFIGURACIÓN INICIAL</span>
+      <h2>Crea tu espacio de trabajo</h2>
+      <p class="muted">Registra el nombre de tu clínica o consultorio. Después podrás invitar a otros profesionales con su propio usuario.</p>
+      <form id="clinic-form" class="form-stack">
+        <div class="field"><label for="clinic-name">Nombre de la clínica / consultorio</label><input id="clinic-name" required maxlength="120" placeholder="Clínica Dental Sonrisa"></div>
+        <button class="btn btn-primary btn-full" type="submit">Crear espacio de trabajo <span>→</span></button>
+      </form>
+      <button id="gate-logout" class="text-button" type="button">Cerrar sesión</button>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-lockup"><span class="brand-mark">✚</span><span>Odonto<span>Cloud</span></span></div>
+        <div class="clinic-pill"><span class="status-dot"></span><span id="sidebar-clinic">Mi consultorio</span></div>
+      </div>
+      <div class="nav-label">MENÚ PRINCIPAL</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">⌂</span>Panel principal</button>
+        <button class="nav-link" data-page="patients"><span class="nav-icon">♙</span>Pacientes</button>
+        <button class="nav-link" data-page="histories"><span class="nav-icon">▤</span>Historias clínicas</button>
+        <button class="nav-link" data-page="prescriptions"><span class="nav-icon">✚</span>Recetas</button>
+        <button class="nav-link" data-page="team"><span class="nav-icon">♧</span>Equipo</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><strong>¿Necesitas ayuda?</strong><span>Consulta la guía de configuración.</span><a href="./README.md" target="_blank">Ver guía <span>↗</span></a></div>
+        <div class="user-mini">
+          <div class="avatar" id="user-avatar">OD</div>
+          <div class="user-mini-text"><strong id="user-name">Odontólogo</strong><span id="user-role">Profesional</span></div>
+          <button id="logout-button" class="icon-button" aria-label="Cerrar sesión" title="Cerrar sesión">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button id="mobile-menu" class="icon-button mobile-menu" aria-label="Abrir menú">☰</button>
+        <div><div class="topbar-crumb">OdontoCloud <span>/</span> <strong id="page-crumb">Panel principal</strong></div><div class="topbar-date" id="today-label"></div></div>
+        <div class="topbar-actions"><span class="cloud-status" id="cloud-status"><i></i> Nube conectada</span><button class="btn btn-primary btn-small" data-action="new-patient">＋ Nuevo paciente</button></div>
+      </header>
+      <div class="page-content" id="page-content"></div>
+      <footer class="app-footer"><span>OdontoCloud <span id="footer-version">MVP 1.0</span></span><span>Herramienta administrativa · Uso profesional</span></footer>
+    </main>
+  </div>
+
+  <dialog id="app-modal" class="app-modal">
+    <div class="modal-head"><div><span class="eyebrow" id="modal-eyebrow">REGISTRO</span><h2 id="modal-title">Nuevo registro</h2></div><button class="icon-button modal-close" id="modal-close" aria-label="Cerrar">×</button></div>
+    <div id="modal-body" class="modal-body"></div>
+  </dialog>
+  <script>
+    // The app intentionally contains no patient information in browser storage.
+  </script>
+</body>
+</html>

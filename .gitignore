@@ -1,0 +1,6 @@
+# Nunca subir claves ni variables privadas
+.env
+.env.*
+!.env.example
+node_modules/
+.DS_Store
