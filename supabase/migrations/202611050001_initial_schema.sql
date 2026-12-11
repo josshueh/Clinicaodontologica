@@ -58,6 +58,7 @@ create table if not exists public.clinical_histories (
   patient_id uuid not null,
   created_by uuid not null references auth.users(id),
   record_date date not null default current_date,
+  history_type text not null default 'adult' check (history_type in ('adult', 'child')),
   reason text not null,
   present_illness text,
   medical_history text,

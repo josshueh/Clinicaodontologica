@@ -105,3 +105,35 @@ Esta entrega es un **MVP funcional para pruebas**, no un sistema clínico certif
 La primera versión comparte los registros de una clínica con todos sus miembros. El rol de asistente está identificado, pero los permisos clínicos todavía no están diferenciados en la interfaz; antes de producción deben limitarse de acuerdo con las funciones reales del personal.
 
 La app no sustituye la historia clínica oficial ni el criterio del odontólogo. Revisa todos los datos, diagnósticos, tratamientos y recetas antes de firmar o entregar documentos.
+
+
+## Actualización: historias clínicas infantil y adulto
+
+Antes de desplegar esta versión, ejecuta en **Supabase → SQL Editor** el contenido del archivo:
+
+`supabase/migrations/202612100001_add_history_type.sql`
+
+Esta migración añade `history_type` a `public.clinical_histories` para diferenciar registros `adult` y `child`. Después de ejecutarla, publica el proyecto actualizado en Vercel.
+
+La historia infantil muestra dentición temporal y permanente; la historia de adulto muestra dentición permanente. Los buscadores de antecedentes y medicamentos ofrecen sugerencias de texto. El borrador de hallazgos y plan se genera a partir de los datos del odontograma y siempre debe ser revisado y aprobado por el profesional.
+
+
+## Actualización visual de historias clínicas (11-12-2026)
+
+- Formulario clínico ampliado a pantalla casi completa con encabezado azul y secciones visuales.
+- Selector de historia infantil y de adulto desde Historias clínicas.
+- Buscador de pacientes por nombre/documento con ficha de confirmación.
+- Campos con sugerencias para enfermedades, medicamentos, alergias y hábitos.
+- Odontograma con piezas seleccionables y editor periodontal.
+- Borrador editable de hallazgos y plan de tratamiento a partir de las piezas registradas.
+
+### Migración adicional
+Ejecuta `supabase/migrations/202612110001_add_clinical_habits.sql` en Supabase SQL Editor para guardar el nuevo campo de hábitos.
+
+
+## Actualización de interfaz RC Dental
+
+- El archivo `logo.png` contiene el logotipo RC Dental usado por la aplicación; `favicon.png` usa el emblema dental como icono del navegador.
+- Los campos de enfermedades, medicamentos, alergias y hábitos de la anamnesis son selectores desplegables con búsqueda, selección múltiple, chips removibles y opción para agregar texto personalizado. Los valores se guardan en los campos de texto existentes de `clinical_histories`.
+- El diálogo de historia clínica utiliza un contenedor de altura completa, encabezado fijo, desplazamiento vertical interno y barra de acciones fija.
+- El inicio de sesión incluye control para mostrar/ocultar la contraseña.
